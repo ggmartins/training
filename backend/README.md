@@ -1286,6 +1286,8 @@ A shared database is simpler initially but strongly couples schemas, releases an
 ### 8.7.2 Saga
 
 A saga coordinates a business transaction spanning multiple services through local transactions and compensating actions.
+When working with <u>transactions for commands</u> that work using multiple services (eg. stock/invetory check, credit check, discount eligibility check, etc),
+MUST be broken into <u>micro transactions</u>.
 
 Example:
 
