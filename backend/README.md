@@ -298,6 +298,10 @@ The system can still fully operate even after a partition failure event.
 
 <img width="479" height="449" alt="image" src="https://github.com/user-attachments/assets/04800b08-bd91-4180-8777-4d31f0fbb599" />
 
+Note: the idempotent-key used in POST. This is heavily used to prevent incidents like double charging customers in case something fails.<br>
+More in [8.5.8 Idempotency](#858-idempotency).
+
+
 ## 4.2 Pagination results
 
 This is done via query params filters
@@ -1080,7 +1084,8 @@ Rate limiting tries to prevent overload; load shedding protects the system once 
 
 ### 8.5.8 Idempotency
 
-Processing the same command multiple times produces the same effective result.
+Processing the same command multiple times produces the same effective result. This technique is vastly utilized to prevent
+faults like double charging a customers in case something fails (eg. faulty/offline Payments State DB, generally contacted via Orders Service).
 
 For payment creation:
 
