@@ -40,12 +40,12 @@
   - [5.1 Regulation Landscape](#51-regulation-landscape)
   - [5.2 OWASP Top 10](#52-owasp-top-10)
     - [5.2.1 API1: Broken Object Level Authorization (BOLA)](#521-api1-broken-object-level-authorization-bola)
-  - [5.3 Beyond API Sec (Full Stack/DevSecOps)](#53-beyond-api-sec-full-stackdevsecops)
       - [5.2.1.1 API1 Example:](#5211-api1-example)
     - [5.2.2 API2: Broken User Authentication](#522-api2-broken-user-authentication)
     - [5.2.3 API3: Excessive Data Exposure](#523-api3-excessive-data-exposure)
     - [5.2.4 API4: Lack of Resources & Rate Limiting](#524-api4-lack-of-resources--rate-limiting)
     - [5.2.5 API5: Broken Function Level Authorization](#525-api5-broken-function-level-authorization)
+  - [5.3 Beyond API Sec (Full Stack/DevSecOps)](#53-beyond-api-sec-full-stackdevsecops)
 - [6. API Infra](#6-api-infra)
   - [6.1 API Gateway](#61-api-gateway)
   - [6.2 Ingress Controller](#62-ingress-controller)
@@ -492,6 +492,23 @@ Examples:
 - Can a user A, access user B information?
 - Fraudulent Transactions
 
+#### 5.2.1.1 API1 Example:
+
+Coinbase: missing logic for validation check:
+
+- Check user authorization
+- Check account id
+- Check price/quantity
+- It was't checking asset id (change: ETH -> BTC)
+
+### 5.2.2 API2: Broken User Authentication
+
+### 5.2.3 API3: Excessive Data Exposure
+
+### 5.2.4 API4: Lack of Resources & Rate Limiting
+
+### 5.2.5 API5: Broken Function Level Authorization
+
 ## 5.3 Beyond API Sec (Full Stack/DevSecOps)
 
 TBD
@@ -516,23 +533,46 @@ TBD
   - SANS SIFT
   - XPLico
   - Thehive
+ 
+## 5.3.1 Front-end Integration
 
-#### 5.2.1.1 API1 Example:
+### 5.3.1.1 Where to Store Tokens JWT / ACL / RBAC
 
-Coinbase: missing logic for validation check:
+JWT are:
+- Secure:
+  - Advanced Cryptography - they protect data in transit
+  - Self-contained - they carry everything needed for auth, eliminating db queries
+  - API Integration
+  - 2 Types:
+    - Access Token: short lived token, sent with all backend API requests to access resources
+    - Refresh Tokens: used to request an <u>Access Token + new Refresh Token</u>, allows the renewal of the access without the login process, long-lived
 
-- Check user authorization
-- Check account id
-- Check price/quantity
-- It was't checking asset id (change: ETH -> BTC)
+In the Client, storing JWT tokens are a challenge:
+- Local Storage vs Cookies
+- Renewal Process: Automated without disrupting experience
+- Invalidation: Mechanisms to invalidate on the server side, allowlist/blocklist
 
-### 5.2.2 API2: Broken User Authentication
+Options to use SPA or WebApp bringing problems like:
 
-### 5.2.3 API3: Excessive Data Exposure
+- XSS Cross-Site Scripting: happens when malicious script injecting that ends up stealing JWT tokens
+- CSRF Cross-Site Request Forgery: Force authed user to execute undesired actions with their valid creds
+- Mis configured CORS: It allows malicious or compromised sites to access JWT stored in your application
+- Flawed CSP Content Security Policies: open opportunities to non-authorized code execution
 
-### 5.2.4 API4: Lack of Resources & Rate Limiting
+SPAs
+```
+          / ...         \
+        /                 \
+      / Wide Attack Surface \   -----> Third Party JavaScript in Libraries extend attack surface
+    / External Deps           \  ----> Supply chains attacks on unchecked dependancies
+  /  Vulnerable Storage         \ ---> Exposed tokens being accessed by malicious scripts
+/   Token Management              \ -> Client side environment challenges protecting 
+``
+Large volume of Javascript code integrated within SPA code makes difficult to maintain the overall security
+JWT Token protection is challenging considering the wide range of systems dependancies
 
-### 5.2.5 API5: Broken Function Level Authorization
+
+
 
 # 6. API Infra
 
