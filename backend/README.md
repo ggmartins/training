@@ -556,6 +556,7 @@ Options to use SPA or WebApp bringing problems like:
 
 - XSS Cross-Site Scripting: happens when malicious script injecting that ends up stealing JWT tokens
 - CSRF Cross-Site Request Forgery: Force authed user to execute undesired actions with their valid creds
+- SSRF Server-Side Request Forgery: Can send data to a malicious server as external URL is allowed
 - Mis configured CORS: It allows malicious or compromised sites to access JWT stored in your application
 - Flawed CSP Content Security Policies: open opportunities to non-authorized code execution
 
