@@ -46,7 +46,7 @@
     - [5.2.4 API4: Lack of Resources & Rate Limiting](#524-api4-lack-of-resources--rate-limiting)
     - [5.2.5 API5: Broken Function Level Authorization](#525-api5-broken-function-level-authorization)
   - [5.3 Beyond API Sec (Full Stack/DevSecOps)](#53-beyond-api-sec-full-stackdevsecops)
-  - [5.3.1 JWT Storage](#531-jwt-storage)
+    - [5.3.1 JWT Storage](#531-jwt-storage)
   - [6.2 Ingress Controller](#62-ingress-controller)
   - [6.3 Comparison API Gateway vs Ingress Controller](#63-comparison-api-gateway-vs-ingress-controller)
 - [7. Caching (Cache-Aside)](#7-caching-cache-aside)
