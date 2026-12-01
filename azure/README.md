@@ -1247,6 +1247,18 @@ TBD https://www.youtube.com/watch?v=GbxVsi94DrE&t=169s
 - Notebook
 - Mirror
 
+# 11. AI
+
+```
+Microsoft Copilot - MS AI Assistent Products  <--------------+ (Extend MS Copilot)
+    / (Extend)                                                \_____________
+   /                                                                         \
+Copilot Studio (Low Code SaaS, use NL to describe tasks or integrate data)    |
+  \            \_____                                                         |
+   \ (Create)         \                                                      /
+Your copilot           \ (BYOM)                                             /
+                         -- Azure AI Foundry (Fine-Tuned Models, pro coded, foundation models)
+```
 
 
 
