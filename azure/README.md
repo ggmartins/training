@@ -79,6 +79,7 @@
     - [10.1.6 Dataflow Gen2](#1016-dataflow-gen2)
     - [10.1.7 Task Flow](#1017-task-flow)
     - [10.2 Item examples](#102-item-examples)
+- [11. AI](#11-ai)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
