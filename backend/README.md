@@ -544,8 +544,8 @@ JWT are:
   - Self-contained - they carry everything needed for auth, eliminating db queries
   - API Integration
   - 2 Types:
-    - Access Token: short lived token, sent with all backend API requests to access resources
-    - Refresh Tokens: used to request an <u>Access Token + new Refresh Token</u>, allows the renewal of the access without the login process, long-lived
+    - <b>Access Token</b>: short lived token, sent with all backend API requests to access resources (eg, 1 minute)
+    - <b>Refresh Tokens</b>: used to request an <u>Access Token + new Refresh Token</u>, allows the renewal of the access without the login process, long-lived (eg 24 hours)
 
 In the Client, storing JWT tokens are a challenge:
 - Session Storage vs Local Storage vs Cookies
@@ -568,7 +568,7 @@ SPAs
     / External Deps           \  ----> Supply chains attacks on unchecked dependancies
   /  Vulnerable Storage         \ ---> Exposed tokens being accessed by malicious scripts
 /   Token Management              \ -> Client side environment challenges protecting 
-``
+```
 Large volume of Javascript code integrated within SPA code makes difficult to maintain the overall security
 JWT Token protection is challenging considering the wide range of systems dependancies
 
@@ -582,13 +582,20 @@ JWT Token protection is challenging considering the wide range of systems depend
 - XSS (https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
   - query param without proper filtering (eg inline scripting)
   - lib / supply chain attacks
-  - prevention: encrypted fingerprint stored in cookies (be aware that some mobile / desktop apps may not use or emulate cookies at all)
+  - prevention: encrypted fingerprint (eg. user IP + agent + date of the first access) stored in cookies (be aware that some mobile / desktop apps may not use or emulate cookies at all)
 
 
 #### 5.3.1.2 Local Storage
 
+- it persists across browser start ups.
+- same attacks: vulnerable to XSS, Token Sidejacking,
+
 #### 5.3.1.3 Cookies
 
+- tokens are not accessible via javascript
+- considered to be a good option
+- vulnerable to CSRF and XSS
+- Needs csrf-token (cookie) + X-CSRF-Token (header) comparison + enabled CORS (Double Submit Cookie)
 
 
 # 6. API Infra
