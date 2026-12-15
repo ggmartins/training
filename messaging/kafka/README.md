@@ -23,6 +23,7 @@
   - [1.7 Stream Processing and Kafka Related Technologies](#17-stream-processing-and-kafka-related-technologies)
 - [2. Managing Kafka](#2-managing-kafka)
 - [3. AWS MKS (Managed Kafka Services)](#3-aws-mks-managed-kafka-services)
+- [4. Patterns](#4-patterns)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
