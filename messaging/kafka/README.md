@@ -406,3 +406,15 @@ Consume from Topic
 /home/ec2-user /kafka_2.12-2.6.2/bin/kafka-console-consumer.sh —-bootstrap-server ... —topic MSK101Topic --from-beginning
 
 ```
+# 4. Patterns
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/88c89cdf-6fd1-448c-9f58-b286f2fa88ae" />
+
+From:
+https://mvineetsharma.medium.com/11-kafka-design-patterns-for-every-backend-engineer-f053bdadd99e
+https://mvineetsharma.medium.com/11-kafka-design-patterns-reliability-ordering-deep-dive-6c749a897302
+https://mvineetsharma.medium.com/11-kafka-design-patterns-data-state-deep-dive-e0c0bf8a6ef6
+https://mvineetsharma.medium.com/11-kafka-design-patterns-performance-integration-deep-dive-b3f5537cf471
+
+
+
