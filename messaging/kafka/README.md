@@ -417,5 +417,7 @@ https://mvineetsharma.medium.com/11-kafka-design-patterns-reliability-ordering-d
 https://mvineetsharma.medium.com/11-kafka-design-patterns-data-state-deep-dive-e0c0bf8a6ef6
 https://mvineetsharma.medium.com/11-kafka-design-patterns-performance-integration-deep-dive-b3f5537cf471
 
+## 4.1 
+
 
 
