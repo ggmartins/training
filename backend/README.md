@@ -1876,8 +1876,7 @@ Any implementation of the Kubernetes CRI (Container Runtime Interface).
 ##### 9.1.1.1.11 Enduser
 
 
-
-#### 9.1.1.2 OpenShift
+#### 9.1.1.2 Auto Scaling
 
 #### 9.1.1.3 Cost Management
 
